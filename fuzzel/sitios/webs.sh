@@ -53,7 +53,6 @@ declare -A sites=(
 	["Tiohentai"]="https://tiohentai.com/"
 	["anime-jl"]="https://www.anime-jl.net/"
 	["AnimeAV1"]="https://animeav1.com/"
-	["Animejara"]="https://animejara.com/"
 	["latanime"]="https://latanime.org/"
 	["Hentaila"]="https://hentaila.com/hub"
 	["hentai-jl"]="https://hentaijl.com/"
