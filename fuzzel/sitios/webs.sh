@@ -49,6 +49,7 @@ declare -A sites=(
 	["Meta.AI"]="https://meta.ai/"
 	["Copilot AI"]="https://copilot.com/chat?fromcode=cmmlf487uwy&es=Click&redirfrom=userTypeCookie&redirfrom=cosmicRingCookie"
 	["Sesame"]="https://app.sesame.com"
+	["Temu"]="https://www.temu.com/"
 	["Tioanime"]="https://tioanime.com/"
 	["Tiohentai"]="https://tiohentai.com/"
 	["anime-jl"]="https://www.anime-jl.net/"
