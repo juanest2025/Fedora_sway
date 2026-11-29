@@ -70,7 +70,7 @@ bindsym Ctrl+Shift+Escape exec kitty -e btop
 bindsym alt+i exec kitty -e cmus 
 
 ## editor fuzzel sites
-bindsym Ctrl+Shift+p exec kitty -e nvim ~/.config/fuzzel/sitios
+bindsym Ctrl+Shift+p exec kitty -e nvim ~/.config/fuzzel/scripts
 
 ## Modos de energia
 bindsym Mod1+F9  exec powerprofilesctl set power-saver
@@ -130,16 +130,16 @@ bindsym alt+Shift+f exec brave-browser --app=https://www.facebook.com/
 bindsym  Ctrl+Shift+l exec brave-browser --app=https://www.google.com/
 
 # Utilidades fuzzel
-bindsym alt+m exec ~/.config/fuzzel/sitios/webs.sh
-bindsym alt+Shift+i exec ~/.config/fuzzel/sitios/sites.sh
-bindsym Ctrl+Shift+k exec ~/.config/fuzzel/sitios/udea.sh
-bindsym alt+Shift+l exec ~/.config/fuzzel/sitios/anime.sh
-bindsym Ctrl+Shift+ntilde exec ~/.config/fuzzel/sitios/grabaciones.sh
-bindsym Mod5+r exec ~/.config/fuzzel/sitios/lista.wifi.conectar.fuzzel.sh
+bindsym alt+m exec ~/.config/fuzzel/scripts/webs.sh
+bindsym alt+Shift+i exec ~/.config/fuzzel/scripts/sites.sh
+bindsym Ctrl+Shift+k exec ~/.config/fuzzel/scripts/udea.sh
+bindsym alt+Shift+l exec ~/.config/fuzzel/scripts/anime.sh
+bindsym Ctrl+Shift+ntilde exec ~/.config/fuzzel/scripts/grabaciones.sh
+bindsym Mod5+r exec ~/.config/fuzzel/scripts/lista.wifi.conectar.fuzzel.sh
 
 # FUZZEL FILE MANAGER
-bindsym alt+shift+space exec ~/.config/fuzzel/sitios/filemanager.fuzzel.sh
-bindsym Mod5+c exec ~/.config/fuzzel/sitios/filemanager.fuzzel.sh
+bindsym alt+shift+space exec ~/.config/fuzzel/scripts/filemanager.fuzzel.sh
+bindsym Mod5+c exec ~/.config/fuzzel/scripts/filemanager.fuzzel.sh
 
 # anime local
 bindsym alt+Shift+ntilde exec kitty -e bash -c 'cd "$HOME/Desktop/anime" && ranger'
