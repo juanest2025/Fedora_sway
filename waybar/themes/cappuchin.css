@@ -1,0 +1,241 @@
+
+/* ==========================================
+   CATPPUCCIN NEON POP
+   Mocha / Arcade Edition
+   ========================================== */
+
+* {
+    font-family: JetBrainsMono Nerd Font, FontAwesome;
+    font-size: 13px;
+    min-height: 0;
+    border: none;
+}
+
+window#waybar {
+    background: transparent;
+    color: #cdd6f4;
+    margin: 6px 10px;
+}
+
+/* CONTAINERS */
+
+.modules-left,
+.modules-center,
+.modules-right {
+    background: transparent;
+    padding: 0;
+    margin: 3px 4px;
+}
+
+/* BASE MODULES */
+
+#pulseaudio,
+#backlight,
+#network,
+#bluetooth,
+#battery,
+#clock,
+#tray,
+#custom-wlogout,
+#custom-notifications,
+#window {
+    border-radius: 12px;
+    padding: 5px 14px;
+    margin: 0 3px;
+    font-weight: 600;
+    background: rgba(30, 30, 46, 0.96);
+}
+
+/* WORKSPACES */
+
+#workspaces button {
+    background: #24243a;
+    color: #777b9b;
+    border: 1px solid #393950;
+    border-radius: 9px;
+    padding: 3px 12px;
+    margin: 0 3px;
+}
+
+#workspaces button.focused {
+    background: linear-gradient(
+        135deg,
+        #cba6f7,
+        #89b4fa
+    );
+    color: #1e1e2e;
+    border: 1px solid #e0c3ff;
+    box-shadow: 0 0 10px rgba(203,166,247,0.4);
+}
+
+#workspaces button:hover {
+    background: #45405e;
+    color: #ffffff;
+}
+
+/* AUDIO - MAUVE */
+
+#pulseaudio {
+    color: #cba6f7;
+    background: rgba(69, 50, 92, 0.9);
+    border: 1px solid rgba(203,166,247,0.65);
+    box-shadow: 0 0 8px rgba(203,166,247,0.2);
+    font-size: 15px;
+}
+
+#pulseaudio.muted {
+    color: #9399b2;
+}
+
+/* BRIGHTNESS - YELLOW */
+
+#backlight {
+    color: #f9e2af;
+    background: rgba(65, 55, 35, 0.9);
+    border: 1px solid rgba(249,226,175,0.6);
+    box-shadow: 0 0 8px rgba(249,226,175,0.16);
+    font-size: 15px;
+}
+
+/* NETWORK - SAPPHIRE */
+
+#network {
+    color: #89b4fa;
+    background: rgba(35, 48, 75, 0.9);
+    border: 1px solid rgba(137,180,250,0.65);
+    box-shadow: 0 0 8px rgba(137,180,250,0.2);
+    font-size: 15px;
+}
+
+/* BLUETOOTH - SKY */
+
+#bluetooth {
+    color: #89dceb;
+    background: rgba(30, 57, 69, 0.9);
+    border: 1px solid rgba(137,220,235,0.55);
+    font-size: 15px;
+}
+
+/* BATTERY - GREEN */
+
+#battery {
+    color: #a6e3a1;
+    background: rgba(34, 62, 48, 0.9);
+    border: 1px solid rgba(166,227,161,0.6);
+    box-shadow: 0 0 8px rgba(166,227,161,0.2);
+    font-size: 15px;
+}
+
+#battery.warning {
+    color: #f9e2af;
+    border-color: #f9e2af;
+}
+
+#battery.critical {
+    color: #f38ba8;
+    border-color: #f38ba8;
+}
+
+/* CLOCK - PINK */
+
+#clock {
+    color: #f5c2e7;
+    background: linear-gradient(
+        135deg,
+        rgba(78, 43, 75, 0.96),
+        rgba(50, 39, 69, 0.96)
+    );
+    border: 1px solid rgba(245,194,231,0.65);
+    box-shadow: 0 0 10px rgba(245,194,231,0.22);
+    padding: 5px 16px;
+}
+
+/* NOTIFICATIONS - LAVENDER */
+
+#custom-notifications {
+    color: #cba6f7;
+    background: rgba(61, 45, 83, 0.94);
+    border: 1px solid rgba(203,166,247,0.55);
+    font-size: 16px;
+    padding: 4px 12px;
+}
+
+/* POWER - RED */
+
+#custom-wlogout {
+    color: #f38ba8;
+    background: rgba(76, 38, 55, 0.94);
+    border: 1px solid rgba(243,139,168,0.65);
+    box-shadow: 0 0 8px rgba(243,139,168,0.2);
+    font-size: 16px;
+}
+
+/* TRAY */
+
+#tray {
+    color: #cdd6f4;
+    background: rgba(38, 39, 59, 0.94);
+    border: 1px solid rgba(180,190,254,0.35);
+    padding: 5px 10px;
+}
+
+/* WINDOW */
+
+#window {
+    color: #cdd6f4;
+    background: rgba(36, 36, 58, 0.94);
+    border: 1px solid rgba(180,190,254,0.28);
+}
+
+/* NEON HOVER */
+
+#pulseaudio:hover {
+    background: #594574;
+    box-shadow: 0 0 14px rgba(203,166,247,0.5);
+}
+
+#backlight:hover {
+    background: #665633;
+    box-shadow: 0 0 14px rgba(249,226,175,0.4);
+}
+
+#network:hover {
+    background: #344e79;
+    box-shadow: 0 0 14px rgba(137,180,250,0.5);
+}
+
+#bluetooth:hover {
+    background: #315e6b;
+    box-shadow: 0 0 14px rgba(137,220,235,0.4);
+}
+
+#battery:hover {
+    background: #315c43;
+    box-shadow: 0 0 14px rgba(166,227,161,0.4);
+}
+
+#clock:hover {
+    background: #654566;
+    box-shadow: 0 0 14px rgba(245,194,231,0.5);
+}
+
+#custom-wlogout:hover {
+    background: #75405a;
+    box-shadow: 0 0 14px rgba(243,139,168,0.5);
+}
+
+#custom-notifications:hover {
+    background: #594574;
+    box-shadow: 0 0 14px rgba(203,166,247,0.5);
+}
+
+/* TOOLTIP */
+
+tooltip {
+    background: #1e1e2e;
+    color: #cdd6f4;
+    border: 1px solid #cba6f7;
+    border-radius: 10px;
+    padding: 7px;
+}
+
