@@ -1,0 +1,208 @@
+/* ==========================================
+   OBSIDIAN AURORA
+   Dark Glass / Midnight Edition
+   ========================================== */
+
+* {
+    font-family: JetBrainsMono Nerd Font, FontAwesome;
+    font-size: 13px;
+    min-height: 0;
+    border: none;
+}
+
+/* Fondo */
+
+window#waybar {
+    background: transparent;
+    color: #e1e3f0;
+    margin: 6px 10px;
+}
+
+/* Contenedores */
+
+.modules-left,
+.modules-center,
+.modules-right {
+    background: transparent;
+    padding: 0;
+    margin: 3px 4px;
+}
+
+/* Cápsulas generales */
+
+#pulseaudio,
+#backlight,
+#network,
+#bluetooth,
+#battery,
+#clock,
+#tray,
+#custom-wlogout,
+#custom-notifications,
+#window {
+    background-image: linear-gradient(
+        145deg,
+        rgba(34, 36, 50, 0.96),
+        rgba(19, 21, 30, 0.96)
+    );
+
+    color: #dce0f0;
+
+    border: 1px solid rgba(170, 180, 220, 0.13);
+    border-radius: 11px;
+
+    padding: 5px 13px;
+    margin: 0 3px;
+
+    font-weight: 500;
+}
+
+/* Workspaces */
+
+#workspaces button {
+    background: rgba(27, 29, 41, 0.95);
+    color: #777d96;
+
+    border: 1px solid rgba(160, 170, 210, 0.10);
+    border-radius: 9px;
+
+    padding: 3px 12px;
+    margin: 0 3px;
+}
+
+#workspaces button.focused {
+    background-image: linear-gradient(
+        135deg,
+        #55517d,
+        #363c59
+    );
+
+    color: #ffffff;
+    border: 1px solid rgba(180, 174, 255, 0.5);
+}
+
+#workspaces button:hover {
+    background: rgba(110, 115, 160, 0.3);
+    color: #ffffff;
+}
+
+/* Ventana activa */
+
+#window {
+    color: #bfc6df;
+    padding: 5px 16px;
+}
+
+/* Audio - Lavanda */
+
+#pulseaudio {
+    color: #c5a8f5;
+    border-color: rgba(197, 168, 245, 0.20);
+}
+
+#pulseaudio.muted {
+    color: #858599;
+}
+
+/* Brillo - Dorado */
+
+#backlight {
+    color: #e9c58e;
+    border-color: rgba(233, 197, 142, 0.18);
+}
+
+/* Red - Azul hielo */
+
+#network {
+    color: #91caff;
+    border-color: rgba(145, 202, 255, 0.20);
+}
+
+/* Bluetooth */
+
+#bluetooth {
+    color: #a9baff;
+}
+
+/* Batería - Verde menta */
+
+#battery {
+    color: #9be0c1;
+    border-color: rgba(155, 224, 193, 0.20);
+}
+
+#battery.warning {
+    color: #edc477;
+}
+
+#battery.critical {
+    color: #ff8295;
+}
+
+/* Reloj - Especial */
+
+#clock {
+    background-image: linear-gradient(
+        135deg,
+        rgba(72, 65, 105, 0.95),
+        rgba(35, 37, 57, 0.98)
+    );
+
+    color: #e0ccff;
+    border-color: rgba(190, 170, 255, 0.27);
+    padding: 5px 15px;
+}
+
+/* Notificaciones */
+
+#custom-notifications {
+    color: #b9a9ed;
+    font-size: 16px;
+    padding: 4px 12px;
+}
+
+/* Bandeja */
+
+#tray {
+    color: #c4c9e0;
+    padding: 5px 10px;
+}
+
+/* Apagado */
+
+#custom-wlogout {
+    color: #ff9cae;
+    border-color: rgba(255, 156, 174, 0.22);
+    padding: 5px 12px;
+}
+
+/* Hover general */
+
+#pulseaudio:hover,
+#backlight:hover,
+#network:hover,
+#bluetooth:hover,
+#battery:hover,
+#clock:hover,
+#tray:hover,
+#custom-notifications:hover,
+#custom-wlogout:hover {
+    background-image: linear-gradient(
+        135deg,
+        rgba(65, 67, 90, 0.98),
+        rgba(37, 39, 55, 0.98)
+    );
+
+    border-color: rgba(190, 190, 240, 0.38);
+}
+
+/* Tooltips */
+
+tooltip {
+    background: #191b27;
+    color: #e1e3f0;
+    border: 1px solid #44445e;
+    border-radius: 9px;
+    padding: 6px;
+}
+

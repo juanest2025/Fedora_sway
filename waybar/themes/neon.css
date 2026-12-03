@@ -1,0 +1,268 @@
+
+/* ==========================================
+   NEON DREAMS
+   Cyberpunk Glass Edition
+   ========================================== */
+
+* {
+    font-family: JetBrainsMono Nerd Font, FontAwesome;
+    font-size: 13px;
+    min-height: 0;
+    border: none;
+}
+
+/* MAIN BAR */
+
+window#waybar {
+    background: transparent;
+    color: #e8eaff;
+    margin: 6px 10px;
+    
+}
+
+/* CONTAINERS */
+
+.modules-left,
+.modules-center,
+.modules-right {
+    background: transparent;
+    padding: 0;
+    margin: 3px 4px;
+}
+
+/* BASE MODULE STYLE */
+
+#pulseaudio,
+#backlight,
+#network,
+#bluetooth,
+#battery,
+#clock,
+#tray,
+#custom-wlogout,
+#custom-notifications,
+#window {
+    background: rgba(13, 15, 26, 0.94);
+
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 11px;
+
+    padding: 5px 14px;
+    margin: 0 3px;
+
+    font-weight: 600;
+}
+
+/* ==========================================
+   ROSE NEON - POWER
+   ========================================== */
+
+#custom-wlogout {
+    color: #ff76ad;
+    background: rgba(42, 17, 35, 0.94);
+    border: 1px solid rgba(255, 118, 173, 0.55);
+    box-shadow: 0 0 7px rgba(255, 75, 150, 0.20);
+}
+
+/* ==========================================
+   LAVENDER NEON - AUDIO
+   ========================================== */
+
+#pulseaudio {
+    color: #d5a5ff;
+    background: rgba(35, 21, 49, 0.94);
+    border: 1px solid rgba(184, 122, 255, 0.55);
+    box-shadow: 0 0 8px rgba(184, 122, 255, 0.20);
+    font-size: 15px;
+}
+
+#pulseaudio.muted {
+    color: #9c83b5;
+}
+
+/* ==========================================
+   GOLD NEON - BRIGHTNESS
+   ========================================== */
+
+#backlight {
+    color: #ffdc91;
+    background: rgba(43, 34, 18, 0.94);
+    border: 1px solid rgba(234, 193, 107, 0.55);
+    box-shadow: 0 0 8px rgba(234, 193, 107, 0.18);
+    font-size: 15px;
+}
+
+/* ==========================================
+   ICE BLUE NEON - NETWORK
+   ========================================== */
+
+#network {
+    color: #8cddff;
+    background: rgba(15, 33, 49, 0.94);
+    border: 1px solid rgba(85, 202, 255, 0.55);
+    box-shadow: 0 0 8px rgba(85, 202, 255, 0.20);
+    font-size: 15px;
+}
+
+/* ==========================================
+   LAVENDER - BLUETOOTH
+   ========================================== */
+
+#bluetooth {
+    color: #c6a5ff;
+    background: rgba(29, 23, 47, 0.94);
+    border: 1px solid rgba(164, 132, 255, 0.45);
+    font-size: 15px;
+}
+
+/* ==========================================
+   MINT NEON - BATTERY
+   ========================================== */
+
+#battery {
+    color: #8affce;
+    background: rgba(15, 39, 34, 0.94);
+    border: 1px solid rgba(94, 230, 176, 0.55);
+    box-shadow: 0 0 8px rgba(94, 230, 176, 0.20);
+    font-size: 15px;
+}
+
+#battery.warning {
+    color: #ffdc91;
+    border-color: rgba(234, 193, 107, 0.65);
+}
+
+#battery.critical {
+    color: #ff76ad;
+    border-color: rgba(255, 118, 173, 0.75);
+}
+
+/* ==========================================
+   ROSE / LAVENDER - CLOCK
+   ========================================== */
+
+#clock {
+    color: #ffa0c7;
+
+    background-image: linear-gradient(
+        135deg,
+        rgba(51, 25, 49, 0.98),
+        rgba(34, 24, 53, 0.98)
+    );
+
+    border: 1px solid rgba(255, 140, 205, 0.50);
+    box-shadow: 0 0 10px rgba(255, 118, 173, 0.18);
+
+    padding: 5px 16px;
+}
+
+/* ==========================================
+   MINT - NOTIFICATIONS
+   ========================================== */
+
+#custom-notifications {
+    color: #8affce;
+    background: rgba(15, 39, 34, 0.94);
+    border: 1px solid rgba(94, 230, 176, 0.45);
+    font-size: 16px;
+}
+
+/* TRAY */
+
+#tray {
+    color: #d8d9ee;
+    background: rgba(22, 24, 39, 0.94);
+    border: 1px solid rgba(180, 175, 230, 0.25);
+}
+
+/* WORKSPACES */
+
+#workspaces button {
+    color: #8589a8;
+    background: rgba(17, 19, 33, 0.94);
+
+    border: 1px solid rgba(155, 150, 200, 0.18);
+    border-radius: 9px;
+
+    padding: 3px 12px;
+    margin: 0 3px;
+}
+
+#workspaces button.focused {
+    color: #ffffff;
+
+    background-image: linear-gradient(
+        135deg,
+        rgba(184, 122, 255, 0.65),
+        rgba(85, 202, 255, 0.35)
+    );
+
+    border: 1px solid #b87aff;
+    box-shadow: 0 0 9px rgba(184, 122, 255, 0.35);
+}
+
+#workspaces button:hover {
+    color: #ffffff;
+    background: rgba(184, 122, 255, 0.20);
+}
+
+/* WINDOW */
+
+#window {
+    color: #c8c9e8;
+    background: rgba(15, 17, 29, 0.92);
+    border: 1px solid rgba(184, 122, 255, 0.22);
+}
+
+/* ==========================================
+   NEON HOVER EFFECTS
+   ========================================== */
+
+#custom-wlogout:hover {
+    background: rgba(75, 25, 57, 0.98);
+    box-shadow: 0 0 13px rgba(255, 118, 173, 0.45);
+}
+
+#pulseaudio:hover {
+    background: rgba(57, 31, 77, 0.98);
+    box-shadow: 0 0 13px rgba(184, 122, 255, 0.45);
+}
+
+#backlight:hover {
+    background: rgba(68, 52, 23, 0.98);
+    box-shadow: 0 0 13px rgba(234, 193, 107, 0.4);
+}
+
+#network:hover {
+    background: rgba(20, 52, 76, 0.98);
+    box-shadow: 0 0 13px rgba(85, 202, 255, 0.45);
+}
+
+#battery:hover {
+    background: rgba(20, 61, 49, 0.98);
+    box-shadow: 0 0 13px rgba(94, 230, 176, 0.4);
+}
+
+#bluetooth:hover {
+    background: rgba(47, 35, 77, 0.98);
+    box-shadow: 0 0 12px rgba(164, 132, 255, 0.4);
+}
+
+#clock:hover {
+    box-shadow: 0 0 15px rgba(255, 118, 173, 0.4);
+}
+
+#custom-notifications:hover {
+    box-shadow: 0 0 12px rgba(94, 230, 176, 0.4);
+}
+
+/* TOOLTIPS */
+
+tooltip {
+    background: rgba(13, 15, 26, 0.98);
+    color: #e8eaff;
+    border: 1px solid rgba(184, 122, 255, 0.45);
+    border-radius: 10px;
+    padding: 7px;
+}
+
