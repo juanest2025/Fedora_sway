@@ -43,13 +43,13 @@ bindsym Mod1+Shift+p exec ~/.config/sway/scripts/wallpaper_chooser.sh
 #exec_always ~/.config/sway/scripts/wallpaper_chooser.sh
 
 # Grabar Pantalla completa
-bindsym Mod1+r exec wf-recorder -a -f ~/Videos/$(date +'%Y-%m-%d_%H-%M-%S').mkv
+#bindsym Mod1+r exec wf-recorder -a -f ~/Videos/$(date +'%Y-%m-%d_%H-%M-%S').mkv
 
 # Graba región
-bindsym Mod1+Shift+r exec wf-recorder -a -g "$(slurp)" -f ~/Videos/$(date +'%Y-%m-%d_%H-%M-%S').mkv
+#bindsym Mod1+Shift+r exec wf-recorder -a -g "$(slurp)" -f ~/Videos/$(date +'%Y-%m-%d_%H-%M-%S').mkv
 
 # Detener grabacion 
-bindsym Mod1+Shift+x exec pkill wf-recorder
+#bindsym Mod1+Shift+x exec pkill wf-recorder
 
 ## open fzf with vim  a file in all of the system
 bindsym Mod5+x exec kitty -e sh -c 'file=$(fzf --preview="bat --theme=gruvbox-dark --color=always {}"); [ -n "$file" ] && nvim "$file"'
