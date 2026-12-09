@@ -318,7 +318,7 @@ exec_always gammastep -O 3500
 #exec_always = sh -c "sleep 5 && WAYLAND_DISPLAY=$WAYLAND_DISPLAY /usr/bin/gammastep -O 3500"
 
 ### LOCK / LOGOUT
-#bindsym $mod+l exec swaylock 
+bindsym F1 exec swaylock 
 bindsym Ctrl+Shift+e exec wlogout
 
 ### SCREENSHOTS

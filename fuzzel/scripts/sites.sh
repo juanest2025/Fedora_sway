@@ -59,6 +59,7 @@ declare -A sites=(
 	["Hentaila"]="https://hentaila.com/hub"
 	["hentai-jl"]="https://hentaijl.com/"
 	["hentaidbs"]="https://hentaidbs.com/"
+	["la presencia pelicula de aliens"]="https://cuevana8.net/pelicula/proximity"
 	["Second brain bakcup nube"]="https://drive.google.com/drive/folders/16F0-RuzyvwSxC-80KTyN0l26viPgR3W"
 	["uncensoredhentai"]="https://uncensoredhentai.xxx/"
 	["Latinohentai.vip"]="https://latinohentai.vip/"
