@@ -117,6 +117,7 @@ declare -A sites=(
 	["Tastefully Yours/el sabor de lo nuesto"]="https://doramasflix.in/doramas-online/tastefully-yours"
 	["Acaramelados/our stiky love fav 1"]="https://www.doramasyt.com/dorama/acaramelados-latino-sub-espanol"
 	["Acaramelados/our stiky love fav 2"]="https://doramasflix.in/doramas-online/our-sticky-love"
+	["Perfect marrige revenge fav kdrama baby "]="https://www.doramasyt.com/dorama/perfect-marriage-revenge-sub-espanol"
 	["Love is sweet fav"]="https://www.doramasyt.com/dorama/love-is-sweet-sub-espanol"
 	["Love song in winter fav"]="https://www.doramasyt.com/dorama/love-song-in-winter-sub-espanol"
 	["El encuantro fav"]="https://www.doramasyt.com/dorama/encounter-latino-sub-espanol"
