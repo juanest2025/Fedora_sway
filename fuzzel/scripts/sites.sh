@@ -1,10 +1,10 @@
 #!/bin/bash
 
 declare -A sites=(
-	["Whatsapp"]="https://web.whatsapp.com/"
-	["Facebook"]="https://www.facebook.com"
-	["Instagram"]="https://www.instagram.com/"
-	["YouTube"]="https://www.youtube.com"
+	[" Whatsapp"]="https://web.whatsapp.com/"
+	[" Facebook"]="https://www.facebook.com"
+	[" Instagram"]="https://www.instagram.com/"
+	[" YouTube"]="https://www.youtube.com"
 	["Bilibili china"]="https://www.bilibili.com/"
 	["Bilibili world"]="https://www.bilibili.tv/en"
 	["Discoard"]="https://discord.com/channels/@me"
@@ -14,7 +14,7 @@ declare -A sites=(
 	["Unixporn"]="https://www.reddit.com/r/unixporn/"
 	["Duolingo"]="https://es.duolingo.com/learn"
 	["Gato"]="https://www.tiktok.com/@ghoshtv?_r=1&_t=ZS-99Pgkvj68rB"
-	["GitHub"]="https://github.com/juanest2025"
+	[" GitHub"]="https://github.com/juanest2025"
 	["nop 51Hub china"]="https://51hub.com/"
 	["La.movie"]="https://lamovie.org/"
 	["Tioplus.app"]="https://tioplus.app/"
@@ -74,7 +74,7 @@ declare -A sites=(
 	["Search Pirate"]="https://search.brave.com/"
 	["Google"]="https://www.google.com/"
 	["Perplexity"]="https://www.perplexity.ai/"
-	["Gmail"]="https://mail.google.com"
+	["󰊫 Gmail"]="https://mail.google.com"
 	["Google Photos"]="http://photos.google.com/"
 	["Correo UdeA"]="https://mail.google.com/mail/u/0/#inbox"
 	["Ude@"]="https://udearroba.udea.edu.co/internos/login/index.php"
