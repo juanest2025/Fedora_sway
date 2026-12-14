@@ -179,7 +179,7 @@ declare -A sites=(
 )
 
 selection=$(printf "%s\n" "${!sites[@]}" | sort |
-	fuzzel --dmenu --prompt="Web: ")
+	fuzzel --dmenu --prompt="Sitios: ")
 
 if [ -n "$selection" ]; then
 

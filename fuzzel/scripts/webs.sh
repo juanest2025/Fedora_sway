@@ -179,7 +179,7 @@ declare -A sites=(
 )
 
 selection=$(printf "%s\n" "${!sites[@]}" | sort |
-	fuzzel --dmenu --prompt="Web: ")
+	fuzzel --dmenu --prompt="Sitios: ")
 
 if [ -n "$selection" ]; then
 
@@ -188,7 +188,7 @@ if [ -n "$selection" ]; then
 
 		case "$selection" in
 		"Correo UdeA" | "Ude@" | "Matricula" | "UdeA Drive" | "Ingeni@" | "Zoom - Algebra lineal" | "Zoom - Calculo integral" | "Zoom - Fisica Mecanica" | "Zoom - Ingles V")
-			google-chrome-stable "${sites[$selection]}" &
+			google-chrome-stable --app="${sites[$selection]}" &
 			;;
 
 		"XVideos" | "Pornhub")
@@ -196,7 +196,7 @@ if [ -n "$selection" ]; then
 			;;
 
 		*)
-			xdg-open "${sites[$selection]}" &
+			brave-browser --app="${sites[$selection]}" &
 			;;
 		esac
 
