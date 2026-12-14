@@ -173,22 +173,45 @@ declare -A sites=(
 	["Zoom - Calculo integral"]="https://udearroba.zoom.us/j/95441635988?uname=JUAN%20ESTEBAN%20VELEZ%20HINCAPIE#success"
 	["Zoom - Fisica Mecanica"]="https://udearroba.zoom.us/j/99982358988?uname=JUAN%20ESTEBAN%20VELEZ%20HINCAPIE#success"
 	["Zoom - Ingles V"]="https://udea.zoom.us/j/97057341996#success"
+	["Zendokai"]="https://www.youtube.com/@SendokaiChampions/playlists"
 	["Sirens la serie fav"]="https://lamovie.org/series/siren-2018/"
 	["full"]=""
 )
 
-selection=$(printf "%s\n" "${!sites[@]}" | sort | fuzzel --dmenu --prompt="Sitios: ")
+selection=$(printf "%s\n" "${!sites[@]}" | sort |
+	fuzzel --dmenu --prompt="Web: ")
 
 if [ -n "$selection" ]; then
-	case "$selection" in
-	"Correo UdeA" | "Ude@" | "Matricula" | "UdeA Drive" | "Ingeni@" | "Zoom - Algebra lineal" | "Zoom - Calculo integral" | "Zoom - Fisica Mecanica" | "Zoom - Ingles V")
-		google-chrome-stable "${sites[$selection]}" &
-		;;
-	"XVideos" | "Pornhub")
-		brave-browser --tor "${sites[$selection]}" &
-		;;
-	*)
-		xdg-open "${sites[$selection]}" &
-		;;
-	esac
+
+	#1.SITIOS GUARDADOS
+	if [[ -v "sites[$selection]" ]]; then
+
+		case "$selection" in
+		"Correo UdeA" | "Ude@" | "Matricula" | "UdeA Drive" | "Ingeni@" | "Zoom - Algebra lineal" | "Zoom - Calculo integral" | "Zoom - Fisica Mecanica" | "Zoom - Ingles V")
+			google-chrome-stable "${sites[$selection]}" &
+			;;
+
+		"XVideos" | "Pornhub")
+			brave-browser --tor "${sites[$selection]}" &
+			;;
+
+		*)
+			xdg-open "${sites[$selection]}" &
+			;;
+		esac
+
+	#2.ABRIR URL DIRECTA
+	elif [[ "$selection" =~ ^https?:// ]]; then
+
+		xdg-open "$selection" &
+
+	#3.BUSQUEDA AUTOMATICA EN GOOGLE
+	else
+
+		query=$(python3 -c \
+			'import sys, urllib.parse; print(urllib.parse.quote_plus(sys.argv[1]))' \
+			"$selection")
+
+		xdg-open "https://www.google.com/search?q=$query" &
+	fi
 fi
