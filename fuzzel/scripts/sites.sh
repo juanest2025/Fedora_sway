@@ -83,6 +83,7 @@ declare -A sites=(
 	["Music drive"]="https://drive.google.com/drive/folders/16nFllZtMlWUqhhrhAHc3fo7fZKWPWxIk"
 	["Drive"]="https://drive.google.com/drive/my-drive"
 	["Scrips backup"]="https://drive.google.com/drive/folders/1ZQNW6ZgKXnub-Us-pOPACplnM5SbDhPB"
+	["fedora configs"]="https://drive.google.com/drive/folders/1xFRmIXrg7feNLjVAxdFB-JyCPc2kB1wo"
 	["Carpeta Motivational letter"]="https://drive.google.com/drive/folders/1rpgzlln3ltxtsXz3OfXqvy-9sHPrl46A?usp=sharing"
 	["Motivational letter"]="https://docs.google.com/document/d/1_MNQVCIHd5s1tKJvONOyUB1UQkkzL_RaIPIouIBShGI/edit?usp=sharing"
 	["Calendar"]="https://calendar.google.com/calendar/u/0/r"
