@@ -128,7 +128,8 @@ bindsym $mod+d exec brave-browser --app=https://drive.google.com/drive/my-drive
 bindsym $mod+i exec brave-browser --app=https://www.instagram.com/
 bindsym alt+Shift+f exec brave-browser --app=https://www.facebook.com/
 #bindsym alt+Shift+d exec brave-browser --app=https://discord.com/channels/@me
-bindsym  Ctrl+Shift+l exec brave-browser --app=https://www.google.com/
+#bindsym  Ctrl+Shift+l exec brave-browser --app=https://www.google.com/
+bindsym alt+u exec brave-browser --app=https://www.google.com/
 
 # Utilidades fuzzel
 bindsym alt+m exec ~/.config/fuzzel/scripts/webs.sh
@@ -319,8 +320,10 @@ exec_always gammastep -O 3500
 #exec_always = sh -c "sleep 5 && WAYLAND_DISPLAY=$WAYLAND_DISPLAY /usr/bin/gammastep -O 3500"
 
 ### LOCK / LOGOUT
-bindsym F1 exec swaylock 
+#bindsym F1 exec swaylock 
 bindsym Ctrl+Shift+e exec wlogout
+bindsym Ctrl+Shift+l exec ~/.config/sway/scripts/lockscreen.sh
+
 
 ### SCREENSHOTS
 # Pantalla completa
