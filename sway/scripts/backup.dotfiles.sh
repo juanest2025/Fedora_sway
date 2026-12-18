@@ -10,6 +10,7 @@ CONFIGS=(
     fzf
     kitty
     mako
+    quickshell 
     nvim
     obsidian-script
     ranger

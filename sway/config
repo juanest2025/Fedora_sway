@@ -32,16 +32,16 @@ for_window [app_id=".*"] title_format ""
 # pantalla de bloqueo
 #exec_always swayidle -w before-sleep 'swaylock -f -i /home/juanes/wallpaper/Arch-chan_to.png --indicator-radius 100 --indicator-thickness 7'
 
-# wallpaper
+## wallpaper
 #output * bg /home/juanes/wallpaper/sixteen.jpg fill
 #exec_always ~/.config/sway/scripts/random_wallpaper.sh
-exec_always ~/.azotebg
+#exec_always ~/.azotebg
+# WALLPAPER PICKER
+bindsym alt+Mod5+w exec --no-startup-id qs -c wallpaper-picker
+bindsym $mod+Shift+w exec --no-startup-id qs -c wallpaper-picker
 
-# wallpaper selector
-bindsym Mod1+Shift+p exec ~/.config/sway/scripts/wallpaper_chooser.sh
-
-# cargar wallpaper al iniciar
-#exec_always ~/.config/sway/scripts/wallpaper_chooser.sh
+# RESTORE WALLPAPER
+exec ~/.config/sway/scripts/wallpaper-restore.sh
 
 # Grabar Pantalla completa
 #bindsym Mod1+r exec wf-recorder -a -f ~/Videos/$(date +'%Y-%m-%d_%H-%M-%S').mkv
