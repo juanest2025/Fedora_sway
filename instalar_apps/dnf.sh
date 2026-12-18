@@ -31,7 +31,7 @@ PAQUETES=(
 	network-manager-gnome nm-connection-editor blueman
 
 	# Herramientas Wayland (capturas, portapapeles, temp. color)
-	grim slurp wl-clipboard gammastep
+	grim slurp wl-clipboard gammastep azote
 
 	# Notificaciones y montaje de discos
 	mako-notifier cliphist udiskie
