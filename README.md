@@ -8,7 +8,9 @@ This repository contains my personal dotfiles, scripts, keybindings, and desktop
 
 <!-- Add your desktop screenshots here -->
 
-![Fedora Sway Desktop](Preview/screenshot.png)
+![Fedora Sway Desktop](Preview/screenshot1.png)
+![Fedora Sway Desktop](Preview/screenshot2.png)
+![Fedora Sway Desktop](Preview/screenshot3.png)
 
 ## Features
 
