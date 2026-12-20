@@ -15,7 +15,6 @@ bindsym alt+shift+o exec ~/.config/sway/scripts/backup.dotfiles.sh
 # Open repo Fedora dotfiles 
 bindsym alt+Shift+d exec kitty -e bash -c 'cd "$HOME/Desktop/Fedora_sway" && ranger'
 
-
 ### Bordes y esquinas
 # Output configuration screen borders
 default_border pixel 2
@@ -46,12 +45,26 @@ exec ~/.config/sway/scripts/wallpaper-restore.sh
 #bindsym Mod1+Shift+x exec pkill wf-recorder
 
 ### Ajustes 
+# Volumen
+bindsym XF86AudioRaiseVolume exec wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+ && notify-send -t 1000 -h string:x-canonical-private-synchronous:osd -h int:value:$(wpctl get-volume @DEFAULT_AUDIO_SINK@ | awk '{print int($2 * 100)}') "Volumen" "$(wpctl get-volume @DEFAULT_AUDIO_SINK@ | awk '{print int($2 * 100)}')%"
+bindsym XF86AudioLowerVolume exec wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%- && notify-send -t 1000 -h string:x-canonical-private-synchronous:osd -h int:value:$(wpctl get-volume @DEFAULT_AUDIO_SINK@ | awk '{print int($2 * 100)}') "Volumen" "$(wpctl get-volume @DEFAULT_AUDIO_SINK@ | awk '{print int($2 * 100)}')%"
+bindsym XF86AudioMute exec wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle && notify-send -t 1000 -h string:x-canonical-private-synchronous:osd "Volumen: mute/unmute"
+# Brillo
+bindsym XF86MonBrightnessUp exec sh -c 'brightnessctl set +2% && notify-send -t 1000 -h string:x-canonical-private-synchronous:osd -h int:value:$(brightnessctl -m | cut -d, -f4 | tr -d %) "Brillo" "$(brightnessctl -m | cut -d, -f4 | tr -d %)%"'
+bindsym XF86MonBrightnessDown exec sh -c 'brightnessctl set 2%- && notify-send -t 1000 -h string:x-canonical-private-synchronous:osd -h int:value:$(brightnessctl -m | cut -d, -f4 | tr -d %) "Brillo" "$(brightnessctl -m | cut -d, -f4 | tr -d %)%"'
+# Volumen
+bindsym Ctrl+Shift+Right exec pactl set-sink-volume @DEFAULT_SINK@ +5% && notify-send -t 1000 -h string:x-canonical-private-synchronous:osd -h int:value:$(pactl get-sink-volume @DEFAULT_SINK@ | grep -Po '\d+(?=%)' | head -1) "Volumen" "$(pactl get-sink-volume @DEFAULT_SINK@ | grep -Po '\d+(?=%)' | head -1)%"
+bindsym Ctrl+Shift+Left exec pactl set-sink-volume @DEFAULT_SINK@ -5% && notify-send -t 1000 -h string:x-canonical-private-synchronous:osd -h int:value:$(pactl get-sink-volume @DEFAULT_SINK@ | grep -Po '\d+(?=%)' | head -1) "Volumen" "$(pactl get-sink-volume @DEFAULT_SINK@ | grep -Po '\d+(?=%)' | head -1)%"
+bindsym Ctrl+Shift+m exec pactl set-sink-mute @DEFAULT_SINK@ toggle && notify-send -t 1000 -h string:x-canonical-private-synchronous:osd "Volumen: mute/unmute"
+# Brillo
+bindsym Ctrl+Shift+Up exec sh -c 'brightnessctl set +2% && notify-send -t 1000 -h string:x-canonical-private-synchronous:osd -h int:value:$(brightnessctl -m | cut -d, -f4 | tr -d %) "Brillo" "$(brightnessctl -m | cut -d, -f4 | tr -d %)%"'
+bindsym Ctrl+Shift+Down exec sh -c 'brightnessctl set 2%- && notify-send -t 1000 -h string:x-canonical-private-synchronous:osd -h int:value:$(brightnessctl -m | cut -d, -f4 | tr -d %) "Brillo" "$(brightnessctl -m | cut -d, -f4 | tr -d %)%"'
 
-
-
-
-
-
+# Screenshots
+#-completa
+bindsym Print exec ~/.config/sway/scripts/screenshot.sh full
+#-Selección
+bindsym Shift+Print exec ~/.config/sway/scripts/screenshot.sh area
 
 ### Utilidades del sistema
 # Open fzf with vim  a file in all of the system
@@ -70,17 +83,21 @@ bindsym alt+i exec kitty -e cmus
 bindsym alt+Shift+m exec ~/apagar.sh 
 # Reiniciar wifi y conectar de nuevo 
 bindsym alt+Shift+k exec ~/.config/sway/scripts/wifi.sh
+# Barra notificaciones swaync
+bindsym alt+ntilde exec swaync-client -t
 
 ### Modos de energia
 bindsym Mod1+F9  exec powerprofilesctl set power-saver
 bindsym Mod1+F10 exec powerprofilesctl set balanced
 bindsym Mod1+F11 exec powerprofilesctl set performance
 
-### Procesos al iniciar
+### Ejecutar procesos al iniciar
 exec_always nm-applet --indicator
 exec_always wl-paste --watch cliphist store
 exec_always /usr/lib/polkit-kde-authentication-agent-1
 exec_always ~/.config/sway/scripts/waybar.sh
+exec_always gammastep -O 3500
+exec_always swaync
 
 ### Key bindings
 bindsym $mod+q kill
@@ -100,7 +117,7 @@ bindsym alt+Shift+g exec kitty
 bindsym alt+Shift+Return exec kitty --class=kitty_dynamic_popup
 for_window [app_id="kitty_dynamic_popup"] {
     floating enable
-    resize set width 80 ppt height 50 ppt
+    resize set width 80 ppt height 80 ppt
     move position center
 }
 bindsym $mod+b exec brave-browser
@@ -221,50 +238,12 @@ bindsym $mod+a focus parent
 bindsym $mod+Shift+minus move scratchpad
 bindsym $mod+minus scratchpad show
 
-### KEYBOARD
+### Keyboard y trackpad
 input * {
     xkb_layout latam
 }
 
-#-------------------------------------------------
-## CON LAS TECLAS NORMALES DEL PC + animacion swaync
-#VOLUMEN
-bindsym XF86AudioRaiseVolume exec wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+ && notify-send -t 1000 -h string:x-canonical-private-synchronous:osd -h int:value:$(wpctl get-volume @DEFAULT_AUDIO_SINK@ | awk '{print int($2 * 100)}') "Volumen" "$(wpctl get-volume @DEFAULT_AUDIO_SINK@ | awk '{print int($2 * 100)}')%"
-bindsym XF86AudioLowerVolume exec wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%- && notify-send -t 1000 -h string:x-canonical-private-synchronous:osd -h int:value:$(wpctl get-volume @DEFAULT_AUDIO_SINK@ | awk '{print int($2 * 100)}') "Volumen" "$(wpctl get-volume @DEFAULT_AUDIO_SINK@ | awk '{print int($2 * 100)}')%"
-bindsym XF86AudioMute exec wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle && notify-send -t 1000 -h string:x-canonical-private-synchronous:osd "Volumen: mute/unmute"
-
-#BRILLO
-bindsym XF86MonBrightnessUp exec sh -c 'brightnessctl set +2% && notify-send -t 1000 -h string:x-canonical-private-synchronous:osd -h int:value:$(brightnessctl -m | cut -d, -f4 | tr -d %) "Brillo" "$(brightnessctl -m | cut -d, -f4 | tr -d %)%"'
-bindsym XF86MonBrightnessDown exec sh -c 'brightnessctl set 2%- && notify-send -t 1000 -h string:x-canonical-private-synchronous:osd -h int:value:$(brightnessctl -m | cut -d, -f4 | tr -d %) "Brillo" "$(brightnessctl -m | cut -d, -f4 | tr -d %)%"'
-
-## CON LOS ATAJOS DE CTRL+SHIFT+ARROWS + animacion swaync
-#VOLUMEN
-bindsym Ctrl+Shift+Right exec pactl set-sink-volume @DEFAULT_SINK@ +5% && notify-send -t 1000 -h string:x-canonical-private-synchronous:osd -h int:value:$(pactl get-sink-volume @DEFAULT_SINK@ | grep -Po '\d+(?=%)' | head -1) "Volumen" "$(pactl get-sink-volume @DEFAULT_SINK@ | grep -Po '\d+(?=%)' | head -1)%"
-bindsym Ctrl+Shift+Left exec pactl set-sink-volume @DEFAULT_SINK@ -5% && notify-send -t 1000 -h string:x-canonical-private-synchronous:osd -h int:value:$(pactl get-sink-volume @DEFAULT_SINK@ | grep -Po '\d+(?=%)' | head -1) "Volumen" "$(pactl get-sink-volume @DEFAULT_SINK@ | grep -Po '\d+(?=%)' | head -1)%"
-bindsym Ctrl+Shift+m exec pactl set-sink-mute @DEFAULT_SINK@ toggle && notify-send -t 1000 -h string:x-canonical-private-synchronous:osd "Volumen: mute/unmute"
-
-#BRILLO
-bindsym Ctrl+Shift+Up exec sh -c 'brightnessctl set +2% && notify-send -t 1000 -h string:x-canonical-private-synchronous:osd -h int:value:$(brightnessctl -m | cut -d, -f4 | tr -d %) "Brillo" "$(brightnessctl -m | cut -d, -f4 | tr -d %)%"'
-bindsym Ctrl+Shift+Down exec sh -c 'brightnessctl set 2%- && notify-send -t 1000 -h string:x-canonical-private-synchronous:osd -h int:value:$(brightnessctl -m | cut -d, -f4 | tr -d %) "Brillo" "$(brightnessctl -m | cut -d, -f4 | tr -d %)%"'
-
-#----------------------------------------------------------------------
-### LUZ NOCTURNA
-exec_always gammastep -O 3500
-#exec_always = sh -c "sleep 5 && WAYLAND_DISPLAY=$WAYLAND_DISPLAY /usr/bin/gammastep -O 3500"
-
-
-### SCREENSHOTS
-# Pantalla completa
-bindsym Print exec ~/.config/sway/scripts/screenshot.sh full
-# ✂️ Selección
-bindsym Shift+Print exec ~/.config/sway/scripts/screenshot.sh area
-
-### NOTIFICACIONES
-#exec_always mako
-exec_always swaync
-bindsym alt+ntilde exec swaync-client -t
-
-### TRACKPAD (touchpad laptop)
+### Trackpad laptod
 input type:touchpad {
     tap enabled
     tap_button_map lrm
@@ -276,7 +255,4 @@ input type:touchpad {
     pointer_accel 0.2
 }
 
-# Gestos del trackpad
-#bindgesture swipe:left workspace prev 
-#bindgesture swipe:right workspace next
 
