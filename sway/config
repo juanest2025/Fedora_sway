@@ -98,6 +98,7 @@ exec_always /usr/lib/polkit-kde-authentication-agent-1
 exec_always ~/.config/sway/scripts/waybar.sh
 exec_always gammastep -O 3500
 exec_always swaync
+exec_always vicinae server
 
 ### Key bindings
 bindsym $mod+q kill
@@ -125,6 +126,7 @@ bindsym $mod+o exec flatpak run md.obsidian.Obsidian
 bindsym $mod+e exec nemo 
 bindsym $mod+c exec google-chrome-stable  
 bindsym Mod1+space exec fuzzel 
+bindsym alt+Shift+space exec vicinae toggle 
 bindsym $mod+t exec flatpak run org.telegram.desktop
 bindsym alt+q exec gnome-clocks
 set $vlc env GDK_BACKEND=x11 QT_QPA_PLATFORM=xcb vlc
@@ -149,7 +151,6 @@ bindsym Ctrl+Shift+k exec ~/.config/fuzzel/scripts/udea.sh
 bindsym alt+Shift+l exec ~/.config/fuzzel/scripts/anime.sh
 bindsym Ctrl+Shift+ntilde exec ~/.config/fuzzel/scripts/grabaciones.sh
 bindsym Mod5+r exec ~/.config/fuzzel/scripts/lista.wifi.conectar.fuzzel.sh
-bindsym alt+shift+space exec ~/.config/fuzzel/scripts/filemanager.fuzzel.sh
 bindsym Mod5+c exec ~/.config/fuzzel/scripts/filemanager.fuzzel.sh
 
 ### Custom atajos
