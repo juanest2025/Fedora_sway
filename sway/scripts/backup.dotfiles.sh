@@ -14,7 +14,6 @@ CONFIGS=(
 	obsidian-script
 	ranger
 	repr_video
-	vicinae
 	sway
 	swaync
 	waybar
