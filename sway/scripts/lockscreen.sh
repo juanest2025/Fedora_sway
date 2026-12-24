@@ -1,2 +1,2 @@
 #!/bin/bash
-qs -c lockscreen
+qs -c lockscreenMac
