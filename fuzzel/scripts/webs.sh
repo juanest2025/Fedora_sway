@@ -1,14 +1,20 @@
 #!/bin/bash
 
-#0.CARGAR LA BASE DE DATOS
-source "$HOME/.config/fuzzel/scripts/base_datos.sh"
+#0. CARGAR LA BASE DE DATOS
+DB_FILE="$HOME/.config/fuzzel/scripts/base_datos.sh"
+source "$DB_FILE"
 
-selection=$(printf "%s\n" "${!sites[@]}" | sort |
-	fuzzel --dmenu --prompt="Sitios: ")
+#1. MOSTRAR SITIOS
+selection=$(
+	{
+		printf "%s\n" "${!sites[@]}" | sort
+		printf "%s\n" "+ Add new site "
+	} | fuzzel --dmenu --prompt="Sitios: "
+)
 
 if [ -n "$selection" ]; then
 
-	#1.SITIOS GUARDADOS --app
+	#2. SITIOS GUARDADOS --app
 	if [[ -v "sites[$selection]" ]]; then
 
 		case "$selection" in
@@ -25,13 +31,13 @@ if [ -n "$selection" ]; then
 			;;
 		esac
 
-	#2.ABRIR URL DIRECTA COMO APLICACION --app
+	#3. ABRIR URL DIRECTA COMO APLICACION --app
 	elif [[ "$selection" =~ ^https?:// ]]; then
 
 		brave-browser --new-window --app="$selection" &
 
-	#3.BUSQUEDA AUTOMATICA EN GOOGLE --app
-	else
+	#4. BUSQUEDA AUTOMATICA EN GOOGLE --app
+	elif [[ "$selection" != "+ Add new site " ]]; then
 
 		query=$(python3 -c \
 			'import sys, urllib.parse; print(urllib.parse.quote_plus(sys.argv[1]))' \
@@ -41,5 +47,59 @@ if [ -n "$selection" ]; then
 
 		brave-browser --new-window --app="$search_url" &
 	fi
+fi
+
+#5. AÑADIR NUEVO SITIO A LA BASE DE DATOS
+if [[ "$selection" == "+ Add new site " ]]; then
+
+	name=$(printf '\n' | fuzzel --dmenu --prompt="Nombre: ")
+
+	if [[ -z "$name" ]]; then
+		exit 0
+	fi
+
+	url=$(printf '\n' | fuzzel --dmenu --prompt="URL: ")
+
+	if [[ -z "$url" ]]; then
+		exit 0
+	fi
+
+	#VALIDAR URL
+	if [[ ! "$url" =~ ^https?:// ]]; then
+		notify-send "Error" "URL no válida"
+		exit 1
+	fi
+
+	#EVITAR DUPLICADOS
+	if [[ -v "sites[$name]" ]]; then
+		notify-send "Error" "El sitio ya existe"
+		exit 1
+	fi
+
+	#GUARDAR EN BASE DE DATOS
+	python3 - "$DB_FILE" "$name" "$url" <<'PY'
+import sys
+import re
+
+file, name, url = sys.argv[1:]
+
+with open(file, "r", encoding="utf-8") as f:
+    content = f.read()
+
+entry = f'\t["{name}"]="{url}"\n'
+
+content = re.sub(
+    r'(?m)^[ \t]*\)',
+    lambda m: entry + m.group(),
+    content,
+    count=1
+)
+
+with open(file, "w", encoding="utf-8") as f:
+    f.write(content)
+PY
+
+	#NOTIFICACIÓN
+	notify-send "Sitio añadido" "$name guardado correctamente."
 
 fi
