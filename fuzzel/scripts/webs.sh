@@ -9,6 +9,7 @@ selection=$(
 	{
 		printf "%s\n" "${!sites[@]}" | sort
 		printf "%s\n" "+ Add new site "
+		printf "%s\n" "- Delete sites"
 	} | fuzzel --dmenu --prompt="Sitios: "
 )
 
@@ -37,7 +38,7 @@ if [ -n "$selection" ]; then
 		brave-browser --new-window --app="$selection" &
 
 	#4. BUSQUEDA AUTOMATICA EN GOOGLE --app
-	elif [[ "$selection" != "+ Add new site " ]]; then
+	elif [[ "$selection" != "+ Add new site " && "$selection" != "- Delete sites" ]]; then
 
 		query=$(python3 -c \
 			'import sys, urllib.parse; print(urllib.parse.quote_plus(sys.argv[1]))' \
@@ -102,4 +103,46 @@ PY
 	#NOTIFICACIÓN
 	notify-send "Sitio añadido" "$name guardado correctamente."
 
+fi
+
+#6. ELIMINAR SITIO DE LA BASE DE DATOS
+if [[ "$selection" == "- Delete sites" ]]; then
+
+	site_to_delete=$(
+		printf "%s\n" "${!sites[@]}" | sort |
+			fuzzel --dmenu --prompt="Eliminar sitio: "
+	)
+
+	if [[ -n "$site_to_delete" ]]; then
+
+		confirmation=$(
+			printf "No\nYes\n" |
+				fuzzel --dmenu --prompt="¿Eliminar $site_to_delete? "
+		)
+
+		if [[ "$confirmation" == "Yes" ]]; then
+
+			python3 - "$DB_FILE" "$site_to_delete" <<'PY'
+import sys
+
+file, name = sys.argv[1:]
+
+with open(file, "r", encoding="utf-8") as f:
+    lines = f.readlines()
+
+prefix = f'["{name}"]='
+
+new_lines = [
+    line for line in lines
+    if not line.lstrip().startswith(prefix)
+]
+
+with open(file, "w", encoding="utf-8") as f:
+    f.writelines(new_lines)
+PY
+
+			notify-send "Sitio eliminado" "$site_to_delete eliminado correctamente."
+
+		fi
+	fi
 fi
