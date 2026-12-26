@@ -179,5 +179,6 @@ declare -A sites=(
 	["Zendokai"]="https://www.youtube.com/@SendokaiChampions/playlists"
 	["Sirens la serie fav"]="https://lamovie.org/series/siren-2018/"
 	["full"]=""
-	["tensei shitara slime datta ken s4 lat"]="https://animeav1.com/media/tensei-shitara-slime-datta-ken-4th-season/1"
+	["tensei shitara slime s4"]="https://animeav1.com/media/tensei-shitara-slime-datta-ken-4th-season/17"
+	["original anime flv"]="https://animeflv.at/"
 )
