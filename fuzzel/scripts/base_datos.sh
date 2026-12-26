@@ -181,4 +181,5 @@ declare -A sites=(
 	["full"]=""
 	["tensei shitara slime s4"]="https://animeav1.com/media/tensei-shitara-slime-datta-ken-4th-season/17"
 	["original anime flv"]="https://animeflv.at/"
+	["download-redgifs"]="https://getredgifs.com/"
 )
