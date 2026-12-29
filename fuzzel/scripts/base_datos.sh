@@ -183,4 +183,11 @@ declare -A sites=(
 	["original anime flv"]="https://animeflv.at/"
 	["download-redgifs"]="https://getredgifs.com/"
 	["lyrics training"]="https://lyricstraining.com/"
+	["bokutachi no remake"]="https://animeav1.com/media/bokutachi-no-remake"
+	["Doramasflix 2"]="https://doramasflix.io/doramas"
+	["como criar a un superheroe"]="https://doramasflix.io/capitulos/como-criar-a-un-superheroe-1x1"
+	["control total peli"]="https://lamovie.org/peliculas/control-total-2008/"
+	["Doramasyt"]="https://www.doramasyt.com/"
+	["Doramasflix 1"]="https://doramasflix.in/"
+	["love on hire kdrama"]="https://doramasflix.in/doramas-online/love-on-hire"
 )
