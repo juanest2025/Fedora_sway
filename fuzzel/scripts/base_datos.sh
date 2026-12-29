@@ -190,4 +190,5 @@ declare -A sites=(
 	["Doramasyt"]="https://www.doramasyt.com/"
 	["Doramasflix 1"]="https://doramasflix.in/"
 	["love on hire kdrama"]="https://doramasflix.in/doramas-online/love-on-hire"
+	["Repos"]="https://github.com/juanest2025?tab=repositories"
 )
