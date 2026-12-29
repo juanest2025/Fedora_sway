@@ -192,4 +192,5 @@ declare -A sites=(
 	["love on hire kdrama"]="https://doramasflix.in/doramas-online/love-on-hire"
 	["Repos"]="https://github.com/juanest2025?tab=repositories"
 	["wotaku"]="https://animeav1.com/media/wotaku-ni-koi-wa-muzukashii/1"
+	["Un lugar en tu corazon kdrama"]="https://www.doramasyt.com/dorama/touch-your-heart-un-lugar-en-tu-corazon-sub-espanol"
 )
