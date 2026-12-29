@@ -14,6 +14,8 @@ bindsym Mod1+Shift+u exec kitty -e nvim ~/.config/sway/config
 bindsym alt+shift+o exec ~/.config/sway/scripts/backup.dotfiles.sh
 # Open repo Fedora dotfiles 
 bindsym alt+Shift+d exec kitty -e bash -c 'cd "$HOME/Desktop/Fedora_sway" && ranger'
+# Open .config en ranger 
+bindsym alt+Shift+p exec kitty -e bash -c 'cd "$HOME/.config" && ranger'
 
 ### Bordes y esquinas
 # Output configuration screen borders

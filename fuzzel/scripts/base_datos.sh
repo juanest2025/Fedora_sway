@@ -193,4 +193,6 @@ declare -A sites=(
 	["Repos"]="https://github.com/juanest2025?tab=repositories"
 	["wotaku"]="https://animeav1.com/media/wotaku-ni-koi-wa-muzukashii/1"
 	["Un lugar en tu corazon kdrama"]="https://www.doramasyt.com/dorama/touch-your-heart-un-lugar-en-tu-corazon-sub-espanol"
+	["Star vs the forces of evil"]="https://myflixerz.day/series/star-vs-the-forces-of-evil/"
+	["Mato no slave"]="https://animeav1.com/media/mato-seihei-no-slave-2"
 )
