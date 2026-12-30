@@ -195,4 +195,5 @@ declare -A sites=(
 	["Un lugar en tu corazon kdrama"]="https://www.doramasyt.com/dorama/touch-your-heart-un-lugar-en-tu-corazon-sub-espanol"
 	["Star vs the forces of evil"]="https://myflixerz.day/series/star-vs-the-forces-of-evil/"
 	["Mato no slave"]="https://animeav1.com/media/mato-seihei-no-slave-2"
+	["Amphibia"]="https://myflixerz.day/series/amphibia/"
 )
