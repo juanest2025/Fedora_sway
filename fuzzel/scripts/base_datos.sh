@@ -197,4 +197,5 @@ declare -A sites=(
 	["Mato no slave"]="https://animeav1.com/media/mato-seihei-no-slave-2"
 	["Amphibia"]="https://myflixerz.day/series/amphibia/"
 	["86 Eighty six lat"]="https://www.shein.com.co/risk/challenge?captcha_type=909&redirection=https%3A%2F%2Fwww.shein.com.co%2Fshein-picks.html%3Fonelink%3D18%2F54pm87hsg8p7%26requestId%3Dolw-6ct177jjsd47%26url_from%3Daffiliate_af_b_33_240_0%26click_id%3D1161931221320873587%26sub_id%3D1%26campaign_id%3Dstbk%26source_id%3D12347380%26placement_id%3D101%26network%3D%26keyword%3D%26cdn_rsite%3Dak%26ref%3Dwww%26rep%3Ddir%26ret%3Dco&risk-id=E4985917899339733632"
+	["TempMail"]="https://temp-mail.org/es/"
 )
