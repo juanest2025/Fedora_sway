@@ -200,4 +200,5 @@ declare -A sites=(
 	["TempMail"]="https://temp-mail.org/es/"
 	["Mercado Libre"]="https://www.mercadolibre.com.co/"
 	["Chess game"]="https://www.chess.com/home"
+	["drama fav"]="https://www.youtube.com/watch?v=w_Y8IAt_kaI"
 )
