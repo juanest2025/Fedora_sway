@@ -53,7 +53,7 @@ window#waybar {
 #pulseaudio,
 #backlight,
 #network,
-#bluetooth,
+#custom-bluetooth,
 #battery,
 #clock,
 #tray,
@@ -87,7 +87,7 @@ window#waybar {
 }
 
 /* bluetooth */
-#bluetooth {
+#custom-bluetooth {
     background: rgba(120,150,255,0.12);
     color: #7896ff;
 }

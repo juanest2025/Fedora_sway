@@ -32,7 +32,7 @@ window#waybar {
 #pulseaudio,
 #backlight,
 #network,
-#bluetooth,
+#custom-bluetooth,
 #battery,
 #clock,
 #tray,
@@ -109,7 +109,7 @@ window#waybar {
 
 /* BLUETOOTH - SKY */
 
-#bluetooth {
+#custom-bluetooth {
     color: #89dceb;
     background: rgba(30, 57, 69, 0.9);
     border: 1px solid rgba(137,220,235,0.55);
@@ -204,7 +204,7 @@ window#waybar {
     box-shadow: 0 0 14px rgba(137,180,250,0.5);
 }
 
-#bluetooth:hover {
+#custom-bluetooth:hover {
     background: #315e6b;
     box-shadow: 0 0 14px rgba(137,220,235,0.4);
 }

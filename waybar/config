@@ -17,7 +17,7 @@
     "pulseaudio",
     "backlight",
     "network",
-    "bluetooth",
+    "custom/bluetooth",
     "battery",
     "clock",
     "custom/notifications",
@@ -61,7 +61,7 @@
     "on-click": "bash ~/.config/fuzzel/scripts/lista.wifi.conectar.fuzzel.sh"
   },
 
-  "bluetooth": {
+  "custom/bluetooth": {
     "exec": "rfkill list bluetooth | grep -q 'Soft blocked: no' && echo '' || echo ''",
     "interval": 2,
     "on-click": "blueman-manager"

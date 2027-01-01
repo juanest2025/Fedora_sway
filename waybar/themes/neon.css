@@ -35,7 +35,7 @@ window#waybar {
 #pulseaudio,
 #backlight,
 #network,
-#bluetooth,
+#custom-bluetooth,
 #battery,
 #clock,
 #tray,
@@ -108,7 +108,7 @@ window#waybar {
    LAVENDER - BLUETOOTH
    ========================================== */
 
-#bluetooth {
+#custom-bluetooth {
     color: #c6a5ff;
     background: rgba(29, 23, 47, 0.94);
     border: 1px solid rgba(164, 132, 255, 0.45);
@@ -243,7 +243,7 @@ window#waybar {
     box-shadow: 0 0 13px rgba(94, 230, 176, 0.4);
 }
 
-#bluetooth:hover {
+#custom-bluetooth:hover {
     background: rgba(47, 35, 77, 0.98);
     box-shadow: 0 0 12px rgba(164, 132, 255, 0.4);
 }

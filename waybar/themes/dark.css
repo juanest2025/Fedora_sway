@@ -33,7 +33,7 @@ window#waybar {
 #pulseaudio,
 #backlight,
 #network,
-#bluetooth,
+#custom-bluetooth,
 #battery,
 #clock,
 #tray,
@@ -120,7 +120,7 @@ window#waybar {
 
 /* Bluetooth */
 
-#bluetooth {
+#custom-bluetooth {
     color: #a9baff;
 }
 
@@ -181,7 +181,7 @@ window#waybar {
 #pulseaudio:hover,
 #backlight:hover,
 #network:hover,
-#bluetooth:hover,
+#custom-bluetooth:hover,
 #battery:hover,
 #clock:hover,
 #tray:hover,
