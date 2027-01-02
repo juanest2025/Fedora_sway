@@ -1,45 +1,50 @@
 #!/bin/bash
 
 #0. CARGAR LA BASE DE DATOS
+
 DB_FILE="$HOME/.config/fuzzel/scripts/base_datos.sh"
 source "$DB_FILE"
 
 #1. MOSTRAR SITIOS
+
 selection=$(
 	{
 		printf "%s\n" "${!sites[@]}" | sort
 		printf "%s\n" "+ Add new site "
 		printf "%s\n" "- Delete sites"
 		printf "%s\n" "~ Edit site"
+		printf "%s\n" "~ Browser settings"
 	} | fuzzel --dmenu --prompt="Sitios: "
 )
 
 if [ -n "$selection" ]; then
 
 	#2. SITIOS GUARDADOS --app
+
 	if [[ -v "sites[$selection]" ]]; then
 
-		case "$selection" in
-		"Correo UdeA" | "Ude@" | "Matricula" | "UdeA Drive" | "Ingeni@" | "Zoom - Algebra lineal" | "Zoom - Calculo integral" | "Zoom - Fisica Mecanica" | "Zoom - Ingles V")
+		if [[ -v "chrome_sites[$selection]" ]]; then
 			google-chrome-stable --app="${sites[$selection]}" &
-			;;
 
-		"XVideos" | "Pornhub")
+		elif [[ -v "tor_sites[$selection]" ]]; then
 			brave-browser --tor "${sites[$selection]}" &
-			;;
 
-		*)
+		else
 			brave-browser --app="${sites[$selection]}" &
-			;;
-		esac
+		fi
 
-	#3. ABRIR URL DIRECTA COMO APLICACION --app
+	#3. ABRIR URL DIRECTA COMO APLICACIÓN
+
 	elif [[ "$selection" =~ ^https?:// ]]; then
 
 		brave-browser --new-window --app="$selection" &
 
-	#4. BUSQUEDA AUTOMATICA EN GOOGLE --app
-	elif [[ "$selection" != "+ Add new site " && "$selection" != "- Delete sites" && "$selection" != "~ Edit site" ]]; then
+	#4. BUSQUEDA AUTOMATICA EN GOOGLE COMO APLICACIÓN
+
+	elif [[ "$selection" != "+ Add new site " &&
+		"$selection" != "- Delete sites" &&
+		"$selection" != "~ Edit site" &&
+		"$selection" != "~ Browser settings" ]]; then
 
 		query=$(python3 -c \
 			'import sys, urllib.parse; print(urllib.parse.quote_plus(sys.argv[1]))' \
@@ -48,10 +53,12 @@ if [ -n "$selection" ]; then
 		search_url="https://www.google.com/search?q=$query"
 
 		brave-browser --new-window --app="$search_url" &
+
 	fi
 fi
 
 #5. AÑADIR NUEVO SITIO A LA BASE DE DATOS
+
 if [[ "$selection" == "+ Add new site " ]]; then
 
 	name=$(printf '\n' | fuzzel --dmenu --prompt="Nombre: ")
@@ -106,6 +113,7 @@ PY
 fi
 
 #6. ELIMINAR SITIO DE LA BASE DE DATOS
+
 if [[ "$selection" == "- Delete sites" ]]; then
 
 	site_to_delete=$(
@@ -148,6 +156,7 @@ PY
 fi
 
 #7. EDITAR SITIO DE LA BASE DE DATOS
+
 if [[ "$selection" == "~ Edit site" ]]; then
 
 	site_to_edit=$(
@@ -269,5 +278,136 @@ PY
 			;;
 
 		esac
+	fi
+fi
+
+#8. CONFIGURAR NAVEGADOR POR SITIO
+
+if [[ "$selection" == "~ Browser settings" ]]; then
+
+	site_to_configure=$(
+		printf "%s\n" "${!sites[@]}" | sort |
+			fuzzel --dmenu --prompt="Configurar navegador: "
+	)
+
+	if [[ -n "$site_to_configure" ]]; then
+
+		current_browser="default"
+
+		if [[ -v "chrome_sites[$site_to_configure]" ]]; then
+			current_browser="chrome"
+
+		elif [[ -v "tor_sites[$site_to_configure]" ]]; then
+			current_browser="tor"
+		fi
+
+		case "$current_browser" in
+		chrome) current_label="Chrome" ;;
+		tor) current_label="Brave Tor" ;;
+		*) current_label="Predeterminado" ;;
+		esac
+
+		new_browser=$(
+			printf "Chrome\nBrave Tor\nNavegador predeterminado\n" |
+				fuzzel --dmenu --prompt="Actual: $current_label | Elegir: "
+		)
+
+		if [[ -n "$new_browser" ]]; then
+
+			case "$new_browser" in
+			"Chrome")
+				browser_value="chrome"
+				;;
+			"Brave Tor")
+				browser_value="tor"
+				;;
+			"Navegador predeterminado")
+				browser_value="default"
+				;;
+			*)
+				exit 0
+				;;
+			esac
+
+			python3 - "$DB_FILE" "$site_to_configure" "$browser_value" <<'PY'
+import sys
+import re
+
+file, name, browser = sys.argv[1:]
+
+with open(file, "r", encoding="utf-8") as f:
+	content = f.read()
+
+
+def update_array(array_name, add):
+	global content
+
+	pattern = re.compile(
+		r'(?ms)^(declare -A ' + re.escape(array_name) + r'=\()\n(.*?)^\)'
+	)
+
+	match = pattern.search(content)
+
+	if not match:
+		raise SystemExit(f"No se encontró el array {array_name}")
+
+	# Obtener las entradas existentes
+	entries = match.group(2).splitlines()
+
+	# Eliminar líneas vacías y la entrada del sitio seleccionado
+	clean_entries = []
+
+	for entry in entries:
+		line = entry.strip()
+
+		if not line:
+			continue
+
+		if re.match(
+			r'^\[\s*"' + re.escape(name) + r'"\s*\]\s*=',
+			line
+		):
+			continue
+
+		clean_entries.append(line)
+
+	# Añadir el sitio al navegador elegido
+	if add:
+		clean_entries.append(f'["{name}"]=1')
+
+	# Reconstruir el array con una sola tabulación
+	new_body = "\n".join(
+		"\t" + entry for entry in clean_entries
+	)
+
+	if new_body:
+		new_body += "\n"
+
+	new_block = match.group(1) + "\n" + new_body + ")"
+
+	content = (
+		content[:match.start()]
+		+ new_block
+		+ content[match.end():]
+	)
+
+
+# Eliminar del navegador anterior y asignar el nuevo
+update_array("chrome_sites", browser == "chrome")
+update_array("tor_sites", browser == "tor")
+
+with open(file, "w", encoding="utf-8") as f:
+	f.write(content)
+
+PY
+
+			if [[ $? -eq 0 ]]; then
+				notify-send "Navegador actualizado" \
+					"$site_to_configure → $new_browser"
+			else
+				notify-send "Error" "No se pudo actualizar la configuración."
+			fi
+
+		fi
 	fi
 fi

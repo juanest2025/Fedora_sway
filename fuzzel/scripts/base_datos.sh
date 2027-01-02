@@ -201,4 +201,26 @@ declare -A sites=(
 	["Mercado Libre"]="https://www.mercadolibre.com.co/"
 	["Chess game"]="https://www.chess.com/home"
 	["drama fav"]="https://www.youtube.com/watch?v=w_Y8IAt_kaI"
+	["avengers doomsday"]="https://t.me/+LHRCPVJ9ZDwwOTc5"
+	["hola"]="https://www.hola.com/"
+)
+
+# Sitios que se abrirán con Google Chrome.
+declare -A chrome_sites=(
+	["Correo UdeA"]=1
+	["Ude@"]=1
+	["Ingeni@"]=1
+	["UdeA Drive"]=1
+	["Matricula"]=1
+	["Zoom - Algebra lineal"]=1
+	["Zoom - Calculo integral"]=1
+	["Zoom - Fisica Mecanica"]=1
+	["Zoom - Ingles V"]=1
+)
+
+# Sitios que se abrirán con Brave Tor.
+declare -A tor_sites=(
+	["XVideos"]=1
+	["Pornhub"]=1
+	["hola"]=1
 )
