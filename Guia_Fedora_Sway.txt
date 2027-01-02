@@ -359,6 +359,27 @@ NOTA:
 Fuzzel reemplaza a Wofi como launcher principal para mantener
 el setup simple y sin duplicar herramientas.
 
+# FUNCIONAMIENTO:
+
+Cómo funciona, paso a paso
+Sección	Función
+0. Cargar base de datos	Lee base_datos.sh, donde están guardados los sitios y sus navegadores.
+1. Mostrar sitios	Muestra los sitios y las opciones disponibles en Fuzzel.
+2. Sitios guardados	Abre cada sitio con Chrome, Brave Tor o el navegador predeterminado, según su configuración.
+3. URL directa	Si escribes una dirección que comienza por http:// o https://, la abre directamente.
+4. Búsqueda Google	Si escribes cualquier otro texto, lo convierte en una búsqueda de Google.
+5. Añadir sitio	Pide nombre y URL, valida la dirección y guarda el sitio en la base de datos.
+6. Eliminar sitio	Seleccionas un sitio, confirmas y lo elimina de la base de datos.
+7. Editar sitio	Permite cambiar el nombre o la URL. Si cambias el nombre, también actualiza su configuración de navegador.
+8. Configurar navegador	Permite asignar Chrome, Brave Tor o el navegador predeterminado a cada sitio.
+
+Cómo usarlo
+1. Ejecutas el script.
+2. Fuzzel muestra tus sitios.
+3. Seleccionas uno para abrirlo o una opción para administrarlo.
+4. Si modificas algo, el script actualiza la base de datos.
+5. La próxima vez que lo ejecutes, conserva los cambios.
+
 ====================================================
 11. WEBAPPS (WHATSAPP WEB)
 ====================================================
