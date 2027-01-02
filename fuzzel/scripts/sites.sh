@@ -194,31 +194,52 @@ if [[ "$selection" == "~ Edit site" ]]; then
 
 				if [[ "$confirmation" == "Yes" ]]; then
 
-					python3 - "$DB_FILE" "$site_to_edit" "$new_name" <<'PY'
+					if python3 - "$DB_FILE" "$site_to_edit" "$new_name" <<'PY'
 import sys
 import re
 
 file, old_name, new_name = sys.argv[1:]
 
 with open(file, "r", encoding="utf-8") as f:
-    content = f.read()
+	content = f.read()
 
-pattern = r'^([ \t]*)\["' + re.escape(old_name) + r'"\](=)'
-replacement = lambda m: m.group(1) + '["' + new_name + '"]' + m.group(2)
 
-content = re.sub(
-    pattern,
-    replacement,
-    content,
-    count=1,
-    flags=re.MULTILINE
+# Escapar el nuevo nombre para Bash
+def bash_quote(value):
+	return '"' + (
+		value.replace('\\', '\\\\')
+		.replace('"', '\\"')
+		.replace('$', '\\$')
+		.replace('`', '\\`')
+	) + '"'
+
+
+old_pattern = re.compile(
+	r'(?m)^([ \t]*\[")' + re.escape(old_name) + r'("\][ \t]*=)'
 )
 
-with open(file, "w", encoding="utf-8") as f:
-    f.write(content)
-PY
+new_key = new_name.replace('\\', '\\\\').replace('"', '\\"') 
 
-					notify-send "Sitio editado" "$site_to_edit ahora se llama $new_name"
+# Actualizar el nombre en todos los arrays
+content, replacements = old_pattern.subn(
+	lambda m: m.group(1) + new_key + m.group(2),
+	content
+)
+
+if replacements == 0:
+	raise SystemExit("No se encontró el sitio en la base de datos")
+
+with open(file, "w", encoding="utf-8") as f:
+	f.write(content)
+
+PY
+					then
+						notify-send "Sitio editado" \
+							"$site_to_edit ahora se llama $new_name"
+					else
+						notify-send "Error" \
+							"No se pudo actualizar el nombre."
+					fi
 
 				fi
 			fi
@@ -245,31 +266,40 @@ PY
 
 				if [[ "$confirmation" == "Yes" ]]; then
 
-					python3 - "$DB_FILE" "$site_to_edit" "$new_url" <<'PY'
+					if python3 - "$DB_FILE" "$site_to_edit" "$new_url" <<'PY'
 import sys
 import re
 
 file, name, url = sys.argv[1:]
 
 with open(file, "r", encoding="utf-8") as f:
-    content = f.read()
+	content = f.read()
 
-pattern = r'^([ \t]*\["' + re.escape(name) + r'"\]=")[^"]*(")'
-replacement = lambda m: m.group(1) + url + m.group(2)
 
-content = re.sub(
-    pattern,
-    replacement,
-    content,
-    count=1,
-    flags=re.MULTILINE
+# Buscar únicamente la entrada dentro del array sites
+pattern = re.compile(
+	r'(?m)^([ \t]*\["' + re.escape(name) + r'"\]=")[^"]*(")'
 )
 
-with open(file, "w", encoding="utf-8") as f:
-    f.write(content)
-PY
+content, replacements = pattern.subn(
+	lambda m: m.group(1) + url + m.group(2),
+	content,
+	count=1
+)
 
-					notify-send "URL actualizada" "$site_to_edit"
+if replacements == 0:
+	raise SystemExit("No se encontró la URL del sitio")
+
+with open(file, "w", encoding="utf-8") as f:
+	f.write(content)
+
+PY
+					then
+						notify-send "URL actualizada" "$site_to_edit"
+					else
+						notify-send "Error" \
+							"No se pudo actualizar la URL."
+					fi
 
 				fi
 			fi

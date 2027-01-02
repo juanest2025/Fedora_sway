@@ -202,7 +202,6 @@ declare -A sites=(
 	["Chess game"]="https://www.chess.com/home"
 	["drama fav"]="https://www.youtube.com/watch?v=w_Y8IAt_kaI"
 	["avengers doomsday"]="https://t.me/+LHRCPVJ9ZDwwOTc5"
-	["hola"]="https://www.hola.com/"
 )
 
 # Sitios que se abrirán con Google Chrome.
@@ -222,5 +221,4 @@ declare -A chrome_sites=(
 declare -A tor_sites=(
 	["XVideos"]=1
 	["Pornhub"]=1
-	["hola"]=1
 )
